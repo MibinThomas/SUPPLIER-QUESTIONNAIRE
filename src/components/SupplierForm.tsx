@@ -49,7 +49,7 @@ function stepOf(key: string): number {
   return STEPS.findIndex((st) => st.sections.includes(s));
 }
 
-export default function SupplierForm({ form, maxFileMb = 50 }: { form: FormConfig; maxFileMb?: number }) {
+export default function SupplierForm({ form, maxFileMb = 50, initialStep = 0 }: { form: FormConfig; maxFileMb?: number; initialStep?: number }) {
   const maxFileBytes = maxFileMb * 1024 * 1024;
   const draftKey = `supplier-questionnaire:${form.id}:v1`;
   const [data, setData] = useState<SupplierData>(emptySupplierData);
@@ -57,7 +57,7 @@ export default function SupplierForm({ form, maxFileMb = 50 }: { form: FormConfi
   const [fileErrors, setFileErrors] = useState<Errors>({});
   const [serverErrors, setServerErrors] = useState<Errors>({});
   const [signature, setSignature] = useState<string | null>(null);
-  const [step, setStep] = useState(0);
+  const [step, setStep] = useState(initialStep);
   const [attempted, setAttempted] = useState<Set<number>>(new Set());
   const [phase, setPhase] = useState<Phase>("idle");
   const [message, setMessage] = useState("");

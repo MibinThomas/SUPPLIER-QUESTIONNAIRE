@@ -605,6 +605,10 @@ select {
   .review dt {
     border-bottom: 0;
     padding-bottom: 0;
+    font-size: 0.8rem;
+  }
+  .review dd {
+    padding-top: 2px;
   }
 }
 
@@ -799,6 +803,19 @@ select {
   font-weight: 700;
 }
 
+/* Touch devices can't drag and drop: adjust upload wording */
+.touch-only {
+  display: none;
+}
+@media (hover: none) and (pointer: coarse) {
+  .touch-only {
+    display: inline;
+  }
+  .no-touch {
+    display: none;
+  }
+}
+
 /* ---------- Tablet ---------- */
 
 @media (max-width: 900px) {
@@ -913,9 +930,13 @@ select {
   }
 
   /* Big, full-width tap targets for options */
+  /* options stack one per row; short pairs (Yes / No) sit side by side */
   .choices {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    grid-template-columns: 1fr;
+  }
+  .choices.choices-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .choice {
     width: 100%;

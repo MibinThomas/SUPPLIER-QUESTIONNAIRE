@@ -79,7 +79,9 @@ export function Q({
       break;
     case "choice":
       control = (
-        <div className="choices" role="radiogroup" aria-labelledby={`${id}-label`} aria-describedby={describedBy}>
+        <div
+          className={`choices ${def.options!.length === 2 && def.options!.every((o) => brandText(o.label, form).length <= 12) ? "choices-pair" : ""}`}
+          role="radiogroup" aria-labelledby={`${id}-label`} aria-describedby={describedBy}>
           {def.options!.map((o) => (
             <label key={o.value} className="choice">
               <input type="radio" name={id} value={o.value} checked={value === o.value} onChange={() => set(k, o.value as never)} />

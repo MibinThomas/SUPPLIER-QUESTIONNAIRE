@@ -6,7 +6,8 @@ import { ALLOWED_EXTENSIONS, IMAGE_EXTENSIONS, MAX_FILES_PER_SLOT, fileExtension
 export function formatBytes(n: number): string {
   if (n < 1024) return `${n} B`;
   if (n < 1048576) return `${(n / 1024).toFixed(0)} KB`;
-  return `${(n / 1048576).toFixed(1)} MB`;
+  const mb = n / 1048576;
+  return `${Number.isInteger(mb) ? mb : mb.toFixed(1)} MB`;
 }
 
 export default function FileSlot({
@@ -77,9 +78,14 @@ export default function FileSlot({
           add(e.dataTransfer.files);
         }}
       >
-        <strong>Choose file{single ? "" : "s"}</strong> or drag and drop here
+        <strong>
+          <span className="touch-only">Tap to choose </span>
+          <span className="no-touch">Choose </span>
+          file{single ? "" : "s"}
+        </strong>
+        <span className="no-touch"> or drag and drop here</span>
         <div className="hint">
-          {allowed.map((x) => x.toUpperCase()).join(", ")} · up to {formatBytes(maxBytes)} each
+          {slot.imagesOnly ? "PNG or JPG image" : "PDF, photos/scans (JPG, PNG, HEIC), Word or Excel"} · up to {formatBytes(maxBytes)} each
         </div>
         <input
           ref={input}
