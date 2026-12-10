@@ -42,7 +42,7 @@ export const FORMS: Record<FormId, FormConfig> = {
       tint: "#fdf6f2",
       border: "#e9d5d0",
     },
-    sharepointFolder: "Ayn Musk for Furniture Co LLC",
+    sharepointFolder: "AYN MUSK",
     registerFileName: "Ayn Musk - Supplier Register.xlsx",
   },
   evergreen: {
@@ -57,7 +57,7 @@ export const FORMS: Record<FormId, FormConfig> = {
       tint: "#f3f8f1",
       border: "#d3e3d4",
     },
-    sharepointFolder: "Evergreen Living Furniture",
+    sharepointFolder: "EVERGREEN",
     registerFileName: "Evergreen - Supplier Register.xlsx",
   },
 };

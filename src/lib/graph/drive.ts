@@ -24,8 +24,11 @@ async function resolveDriveId(): Promise<string> {
 
   let siteId = env.siteId;
   if (!siteId) {
-    const sitePath = "/" + env.sitePath!.replace(/^\/+/, "");
-    const site = await graphJson<{ id: string }>(`/sites/${env.hostname}:${encodeURI(sitePath)}`);
+    // Empty or "/" site path = the tenant's root site (e.g. https://tenant.sharepoint.com/Finance/...)
+    const sitePath = (env.sitePath ?? "").replace(/^\/+|\/+$/g, "");
+    const site = await graphJson<{ id: string }>(
+      sitePath ? `/sites/${env.hostname}:${encodeURI("/" + sitePath)}` : `/sites/${env.hostname}`,
+    );
     if (!site) throw new Error("SharePoint site not found");
     siteId = site.id;
   }

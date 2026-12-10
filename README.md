@@ -10,8 +10,8 @@ Next.js (App Router, TypeScript) app for suppliers to complete the **Supplier VA
 Each submission is saved to **SharePoint** through **Microsoft Graph**:
 
 ```
-<Document library>/Supplier Onboarding/
-├── Ayn Musk for Furniture Co LLC/
+Finance (library)/SUPPLIERS/
+├── AYN MUSK/
 │   ├── Ayn Musk - Supplier Register.xlsx        ← one row per submission + one row per document
 │   └── Al Noor Timber Trading LLC/              ← supplier folder (reused if it already exists)
 │       └── 2026-12-10 1432 AYN-20261210-K7P2QX/ ← one folder per submission
@@ -21,7 +21,7 @@ Each submission is saved to **SharePoint** through **Microsoft Graph**:
 │           ├── E1 - trade licence.pdf
 │           ├── E5 - passport.jpg
 │           └── …
-└── Evergreen Living Furniture/
+└── EVERGREEN/
     └── …
 ```
 
@@ -120,16 +120,17 @@ Copy `.env.example` to `.env.local` for local development, and set the same valu
 | `AZURE_TENANT_ID` | ✓ | Directory (tenant) ID |
 | `AZURE_CLIENT_ID` | ✓ | Application (client) ID |
 | `AZURE_CLIENT_SECRET` | ✓ | Client secret value |
-| `SHAREPOINT_HOSTNAME` + `SHAREPOINT_SITE_PATH` | ✓ * | e.g. `bosq.sharepoint.com` and `/sites/Suppliers` |
+| `SHAREPOINT_HOSTNAME` | ✓ * | `bosquae.sharepoint.com` |
+| `SHAREPOINT_SITE_PATH` | | Leave empty for the root site (current setup); `/sites/X` for a sub-site |
 | `SHAREPOINT_SITE_ID` | ✓ * | Alternative to hostname + path |
-| `SHAREPOINT_DRIVE_NAME` | | Document library name (default `Documents`) |
+| `SHAREPOINT_DRIVE_NAME` | | Document library name: `Finance` (default `Documents`) |
 | `SHAREPOINT_DRIVE_ID` | | Use a specific drive ID instead |
-| `SHAREPOINT_ROOT_FOLDER` | | Top folder (default `Supplier Onboarding`) |
+| `SHAREPOINT_ROOT_FOLDER` | | Top folder: `SUPPLIERS` (default `Supplier Onboarding`) |
 | `UPLOAD_SIGNING_SECRET` | ✓ | ≥ 24 random characters (`openssl rand -hex 32`) |
 | `MAX_FILE_MB` | | Max size per file (default 50) |
 | `ADMIN_API_KEY` | | Enables `POST /api/admin/setup` |
 
-\* Provide either the site ID or the hostname + path.
+\* Provide the hostname (plus site path for a sub-site), or the site ID.
 
 ### 4. Run locally
 

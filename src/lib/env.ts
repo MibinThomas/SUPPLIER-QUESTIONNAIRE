@@ -26,8 +26,8 @@ export function missingEnv(): string[] {
   for (const k of ["AZURE_TENANT_ID", "AZURE_CLIENT_ID", "AZURE_CLIENT_SECRET", "UPLOAD_SIGNING_SECRET"]) {
     if (!e[k]?.trim()) missing.push(k);
   }
-  if (!e.SHAREPOINT_SITE_ID?.trim() && !(e.SHAREPOINT_HOSTNAME?.trim() && e.SHAREPOINT_SITE_PATH?.trim())) {
-    missing.push("SHAREPOINT_SITE_ID or SHAREPOINT_HOSTNAME + SHAREPOINT_SITE_PATH");
+  if (!e.SHAREPOINT_SITE_ID?.trim() && !e.SHAREPOINT_HOSTNAME?.trim()) {
+    missing.push("SHAREPOINT_HOSTNAME (or SHAREPOINT_SITE_ID)");
   }
   if (e.UPLOAD_SIGNING_SECRET && e.UPLOAD_SIGNING_SECRET.length < 24) missing.push("UPLOAD_SIGNING_SECRET (min 24 chars)");
   return missing;
@@ -44,7 +44,8 @@ export function getEnv(): AppEnv {
     clientId: e.AZURE_CLIENT_ID!.trim(),
     clientSecret: e.AZURE_CLIENT_SECRET!.trim(),
     siteId: e.SHAREPOINT_SITE_ID?.trim() || undefined,
-    hostname: e.SHAREPOINT_HOSTNAME?.trim() || undefined,
+    // Accept "tenant.sharepoint.com" as well as "https://tenant.sharepoint.com/"
+    hostname: e.SHAREPOINT_HOSTNAME?.trim().replace(/^https?:\/\//i, "").replace(/\/.*$/, "") || undefined,
     sitePath: e.SHAREPOINT_SITE_PATH?.trim() || undefined,
     driveId: e.SHAREPOINT_DRIVE_ID?.trim() || undefined,
     driveName: e.SHAREPOINT_DRIVE_NAME?.trim() || "Documents",
