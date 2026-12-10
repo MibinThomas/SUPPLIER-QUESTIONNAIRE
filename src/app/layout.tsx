@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover", // lets the sticky action bar respect the iPhone home indicator
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

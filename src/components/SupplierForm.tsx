@@ -287,11 +287,16 @@ export default function SupplierForm({ form, maxFileMb = 50 }: { form: FormConfi
           <li key={s.title} className={i === step ? "current" : i < step ? "done" : ""}>
             <button type="button" onClick={() => goTo(i)} disabled={busy} aria-current={i === step ? "step" : undefined}>
               <span className="bar" />
-              {i + 1}. {s.title}
+              <span className="step-label">
+                {i + 1}. {s.title}
+              </span>
             </button>
           </li>
         ))}
       </ol>
+      <p className="step-mobile" aria-hidden>
+        Step {step + 1} of {STEPS.length} · <strong>{STEPS[step].title}</strong>
+      </p>
 
       {phase === "error" && message && (
         <div className="alert" role="alert">
@@ -463,13 +468,15 @@ export default function SupplierForm({ form, maxFileMb = 50 }: { form: FormConfi
           </>
         )}
 
+        <p className="draft-note">
+          Answers are saved as a draft on this device. Documents and signature need to be added before submitting.
+        </p>
         <div className="actions">
-          <button type="button" className="btn btn-secondary" onClick={() => goTo(step - 1)} disabled={step === 0 || busy} style={{ visibility: step === 0 ? "hidden" : "visible" }}>
-            ← Back
-          </button>
-          <span className="draft-note">
-            Answers are saved as a draft on this device. Documents and signature need to be added before submitting.
-          </span>
+          {step > 0 && (
+            <button type="button" className="btn btn-secondary" onClick={() => goTo(step - 1)} disabled={busy}>
+              ← Back
+            </button>
+          )}
           <button type="submit" className="btn btn-primary" disabled={busy}>
             {step < STEPS.length - 1 ? "Continue →" : "Submit questionnaire"}
           </button>

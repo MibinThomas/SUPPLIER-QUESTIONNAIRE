@@ -652,7 +652,19 @@ select {
   font-size: 0.76rem;
   color: var(--muted);
   text-align: center;
-  flex: 1;
+  margin: 4px 0 12px;
+}
+
+.actions .btn-primary {
+  margin-left: auto;
+}
+
+.step-mobile {
+  display: none;
+}
+
+.input[type="date"] {
+  min-height: 44px;
 }
 
 .alert {
@@ -785,6 +797,213 @@ select {
   display: inline-block;
   margin-top: 10px;
   font-weight: 700;
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 900px) {
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 680px) {
+  body {
+    font-size: 16px;
+  }
+
+  /* single column on phones (must come after the tablet rule) */
+  .grid,
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .input,
+  .textarea {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .hero-inner {
+    padding: 18px 16px 16px;
+  }
+  .hero h1 {
+    font-size: 1.15rem;
+    letter-spacing: 0.02em;
+  }
+  .hero p {
+    font-size: 0.7rem;
+  }
+
+  /* bottom padding leaves room for the sticky action bar */
+  .container {
+    padding: 14px 10px 112px;
+  }
+  .footer {
+    padding-bottom: 104px;
+  }
+
+  /* Compact progress: bars only + "Step x of 5" line */
+  .stepper {
+    gap: 4px;
+    margin-bottom: 6px;
+    overflow: visible;
+  }
+  .stepper li {
+    min-width: 0;
+  }
+  .stepper button {
+    padding: 8px 0 4px;
+  }
+  .stepper .bar {
+    margin-bottom: 0;
+  }
+  .stepper .step-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .step-mobile {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin: 0 0 12px;
+  }
+  .step-mobile strong {
+    color: var(--ink);
+  }
+
+  .card {
+    border-radius: 8px;
+    margin-bottom: 12px;
+  }
+  .section-head {
+    padding: 10px 14px;
+    border-left-width: 4px;
+  }
+  .section-head h2 {
+    font-size: 0.9rem;
+  }
+  .section-head span {
+    white-space: normal;
+    font-size: 0.72rem;
+  }
+  .note {
+    font-size: 0.82rem;
+    padding: 10px 12px;
+  }
+  .label {
+    font-size: 0.86rem;
+  }
+
+  /* 16px inputs stop iOS Safari zooming in on focus */
+  .input,
+  .textarea {
+    font-size: 16px;
+    padding: 12px;
+  }
+  .input[type="date"] {
+    min-height: 48px;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  /* Big, full-width tap targets for options */
+  .choices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  }
+  .choice {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+  }
+  .check {
+    padding: 4px 0;
+  }
+  .check input {
+    width: 22px;
+    height: 22px;
+  }
+  .inline-btn {
+    padding: 6px 0;
+  }
+
+  .doc {
+    padding: 12px;
+  }
+  .doc-head {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .drop {
+    padding: 18px 12px;
+  }
+  .files li {
+    padding: 9px 10px;
+  }
+  .remove {
+    padding: 8px 4px;
+  }
+
+  .sig-wrap {
+    height: 190px;
+  }
+
+  /* Sticky bottom action bar */
+  .actions {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    margin: 0;
+    gap: 10px;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(255, 255, 255, 0.96);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -4px 16px rgba(16, 24, 40, 0.08);
+  }
+  .actions .btn {
+    min-height: 48px;
+    padding: 12px 14px;
+  }
+  .actions .btn-primary {
+    flex: 1;
+  }
+  .draft-note {
+    font-size: 0.72rem;
+  }
+
+  .alert {
+    font-size: 0.85rem;
+  }
+  .overlay .card {
+    padding: 20px;
+  }
+  .success {
+    padding: 28px 16px;
+  }
+  .success h2 {
+    font-size: 1.15rem;
+  }
+  .ref {
+    font-size: 0.95rem;
+    word-break: break-all;
+  }
+
+  .landing {
+    padding: 28px 14px;
+  }
+  .landing h1 {
+    font-size: 1.3rem;
+  }
 }
 
 @media print {
